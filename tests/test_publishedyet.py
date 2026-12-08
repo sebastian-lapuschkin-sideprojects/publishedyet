@@ -179,6 +179,9 @@ class Dblp(unittest.TestCase):
         self.assertEqual(py.short_booktitle('Advances in Neural Information Processing Systems 38: Annual Conference on Neural Information '
                                             'Processing Systems 2025, NeurIPS 2025, San Diego, CA, USA, December 2-7, 2025.'),
                          'Advances in Neural Information Processing Systems 38')
+        self.assertEqual(py.short_booktitle('Proceedings of the 36th International Conference on Machine Learning, ICML 2019, '
+                                            '9-15 June 2019, Long Beach, California, USA'),
+                         'Proceedings of the 36th International Conference on Machine Learning, ICML 2019')
         kept = 'Machine Learning, Optimization, and Data Science - 9th International Conference, LOD 2023, Grasmere, UK, September 22-26, 2023, Part I'
         self.assertEqual(py.short_booktitle(kept), kept)   # the dates are not at the end: leave it
 
@@ -221,6 +224,29 @@ class VenueBibtex(unittest.TestCase):
         self.assertEqual(pub['bibtex']['author'], ['Müller, Klaus-Robert', 'Doe, Jane'])
         self.assertNotIn('pdf', pub['bibtex'])
         self.assertEqual(pub['bibtex']['url'], 'https://proceedings.mlr.press/v1/x.html')
+
+    def test_pmlr_http_link_and_latex_names(self):
+        # DBLP links older PMLR volumes with http://; PMLR writes accents in LaTeX
+        page = ('<code class="citecode" id="bibtex">@InProceedings{pmlr-v97-x,\n  title = {T},\n'
+                '  author = {Paulo, Gon\\c{c}alo and Yolcu, Galip \\"{U}mit and Klausen, Ren\\\'{e}},\n  year = {2019},\n}</code>')
+        asked = []
+
+        async def get_text(url):
+            asked.append(url)
+            return page
+
+        pub = {'dblp': 'conf/icml/X19', 'bibtex': {'type': 'inproceedings', 'url': 'http://proceedings.mlr.press/v97/x.html'}}
+        asyncio.run(py.venue_bibtex(pub, get_text))
+        self.assertEqual(asked, ['https://proceedings.mlr.press/v97/x.html'])
+        self.assertEqual(pub['source'], 'pmlr')
+        self.assertEqual(pub['bibtex']['author'], ['Paulo, Gonçalo', 'Yolcu, Galip Ümit', 'Klausen, René'])
+        self.assertEqual(pub['bibtex']['url'], 'https://proceedings.mlr.press/v97/x.html')
+
+    def test_unlatex(self):
+        self.assertEqual(py.unlatex(r'M{\"u}ller, Schr\"odinger, \'{\i}, Stra\ss e, Bj\o rn, \v{S}imon, Erd\H{o}s, Ma{\'{c}}kowiak'),
+                         'Müller, Schrödinger, í, Straße, Bjørn, Šimon, Erdős, Maćkowiak')
+        untouched = r'$\alpha$ and \lambda \in \url{x} \vec{v} for {EEG}'
+        self.assertEqual(py.unlatex(untouched), untouched)
 
     def test_iclr_as_on_openreview(self):
         pub = {'dblp': 'conf/iclr/HubenCRES24', 'bibtex': {

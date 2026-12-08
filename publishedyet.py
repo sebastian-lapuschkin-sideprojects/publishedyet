@@ -210,6 +210,28 @@ def split_authors(value):
     return [name.strip() for name in re.split(r'\s+and\s+', value or '') if name.strip()]
 
 
+ACCENTS = {'"': '̈', "'": '́', '`': '̀', '^': '̂', '~': '̃', '=': '̄', '.': '̇',
+           'c': '̧', 'v': '̌', 'u': '̆', 'H': '̋', 'k': '̨', 'r': '̊'}
+LETTERS = {'ss': 'ß', 'aa': 'å', 'AA': 'Å', 'ae': 'æ', 'AE': 'Æ', 'oe': 'œ', 'OE': 'Œ', 'o': 'ø', 'O': 'Ø', 'l': 'ł', 'L': 'Ł'}
+LETTER = r'[A-Za-z]|\\[ij](?![A-Za-z])'
+# {\"u}, \"{u}, \"u, {\c{c}}, \c c, \v{s}: an accent command, its letter, and braces only if they enclose both
+LATEX_ACCENT = re.compile(r'(\{)?\\(?:([\'"`^~=.])\s*|([cvuHkr])(?=\s|\{)\s*)(?:\{\s*(%s)\s*\}|(%s))(?(1)\})' % (LETTER, LETTER))
+LATEX_LETTER = re.compile(r'(\{)?\\(ss|aa|AA|ae|AE|oe|OE|o|O|l|L)(?![A-Za-z])(?(1)\}|(?:\{\}|\s*))')
+
+
+def unlatex(text):
+    # LaTeX accents as the letters they stand for: M{\"u}ller, Ren\'{e}, Gon{\c{c}}alo, {\ss} -> Müller, René, Gonçalo, ß.
+    # Other LaTeX (math, commands, braces that protect capitals) stays as it is.
+    if '\\' not in (text or ''):
+        return text
+    def accent(match):
+        letter = (match.group(4) or match.group(5)).lstrip('\\')
+        return letter + ACCENTS[match.group(2) or match.group(3)]
+    text = LATEX_ACCENT.sub(accent, text)
+    text = LATEX_LETTER.sub(lambda match: LETTERS[match.group(2)], text)
+    return unicodedata.normalize('NFC', text)
+
+
 def plain(text):
     # lower case ascii words without latex, braces or punctuation, for comparing and searching
     text = re.sub(r'\\.', '', text or '')                       # {\"u} -> {u}
@@ -551,6 +573,8 @@ def short_booktitle(title):
     # 'Findings of ... ACL 2023, Toronto, Canada, July 9-14, 2023.' -> 'Findings of ... ACL 2023'
     # 'Advances in Neural Information Processing Systems 38: Annual Conference on ...' -> '... Systems 38'
     title = title.rstrip('.').split(': Annual Conference on Neural Information Processing Systems')[0]
+    # 'Proceedings of the 36th ... ICML 2019, 9-15 June 2019, Long Beach, California, USA' -> '..., ICML 2019'
+    title = re.sub(r', \d{1,2}(?: (?:%s))?\s*-\s*\d{1,2} (?:%s) \d{4}(?:, [^,]+){1,3}$' % (MONTHS, MONTHS), '', title)
     return re.sub(r'(?:, [^,]+){1,3}, (?:%s) \d[^,]*, \d{4}$' % MONTHS, '', title)
 
 
@@ -604,7 +628,8 @@ def from_bibtex(text):
     if not entries:
         return None
     bib = {'type': entries[0]['type']}
-    bib.update((name, value) for name, value in parse_fields(entries[0]['text']).items() if name in FIELD_ORDER)
+    bib.update((name, value if name in ('url', 'doi') else unlatex(value))
+               for name, value in parse_fields(entries[0]['text']).items() if name in FIELD_ORDER)
     bib['author'] = split_authors(bib.get('author'))
     venue_type = {'article': 'journal', 'inproceedings': 'conference', 'incollection': 'book'}.get(bib['type'], 'other')
     return {'relation': 'same', 'venue_type': venue_type, 'archival': True, 'source': 'bibtex', 'bibtex': bib}
@@ -622,7 +647,8 @@ async def venue_bibtex(pub, get_text):
     """
     bib = pub['bibtex']
     url = bib.get('url') or ''
-    if url.startswith('https://proceedings.mlr.press/') and get_text:
+    if re.match(r'https?://proceedings\.mlr\.press/', url) and get_text:
+        url = 'https://' + url.split('://', 1)[1]     # DBLP links older volumes with http://
         match = PMLR_BIBTEX.search(await get_text(url) or '')
         own = from_bibtex(html.unescape(match.group(1))) if match else None
         if own:
