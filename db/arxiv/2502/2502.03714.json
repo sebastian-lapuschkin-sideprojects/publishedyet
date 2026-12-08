@@ -1,0 +1,46 @@
+{
+  "preprint": {
+    "id": "arxiv:2502.03714",
+    "title": "Universal Sparse Autoencoders: Interpretable Cross-Model Concept Alignment",
+    "authors": [
+      "Harrish Thasarathan",
+      "Julian Forsyth",
+      "Thomas Fel",
+      "Matthew Kowal",
+      "Konstantinos Derpanis"
+    ],
+    "year": "2025",
+    "primary_class": "cs.CV"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "conference",
+      "venue_short": "ICML",
+      "archival": true,
+      "preferred": true,
+      "dblp": "conf/icml/ThasarathanFFKD25",
+      "source": "pmlr",
+      "bibtex": {
+        "type": "inproceedings",
+        "title": "Universal Sparse Autoencoders: Interpretable Cross-Model Concept Alignment",
+        "author": [
+          "Thasarathan, Harrish",
+          "Forsyth, Julian",
+          "Fel, Thomas",
+          "Kowal, Matthew",
+          "Derpanis, Konstantinos G."
+        ],
+        "booktitle": "Proceedings of the 42nd International Conference on Machine Learning",
+        "pages": "59304--59325",
+        "year": "2025",
+        "editor": "Singh, Aarti and Fazel, Maryam and Hsu, Daniel and Lacoste-Julien, Simon and Berkenkamp, Felix and Maharaj, Tegan and Wagstaff, Kiri and Zhu, Jerry",
+        "volume": "267",
+        "series": "Proceedings of Machine Learning Research",
+        "month": "13--19 Jul",
+        "publisher": "PMLR",
+        "url": "https://proceedings.mlr.press/v267/thasarathan25a.html"
+      }
+    }
+  ]
+}
