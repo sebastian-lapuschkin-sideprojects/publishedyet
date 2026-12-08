@@ -1,0 +1,41 @@
+{
+  "preprint": {
+    "id": "arxiv:2505.12540",
+    "title": "Harnessing the Universal Geometry of Embeddings",
+    "authors": [
+      "Rishi Jha",
+      "Collin Zhang",
+      "Vitaly Shmatikov",
+      "John X. Morris"
+    ],
+    "year": "2025",
+    "primary_class": "cs.LG"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "conference",
+      "venue_short": "NeurIPS",
+      "archival": true,
+      "preferred": true,
+      "dblp": "conf/nips/JhaZSM25",
+      "source": "dblp, venue name from crossref",
+      "bibtex": {
+        "type": "inproceedings",
+        "author": [
+          "Rishi D. Jha",
+          "Collin Zhang",
+          "Vitaly Shmatikov",
+          "John X. Morris"
+        ],
+        "title": "Harnessing the Universal Geometry of Embeddings",
+        "booktitle": "Advances in Neural Information Processing Systems 38",
+        "year": "2025",
+        "url": "https://doi.org/10.52202/085713-1530",
+        "doi": "10.52202/085713-1530",
+        "pages": "51335--51359",
+        "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)"
+      }
+    }
+  ]
+}
