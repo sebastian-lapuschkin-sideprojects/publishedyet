@@ -1,0 +1,50 @@
+{
+  "preprint": {
+    "id": "arxiv:2507.23220",
+    "title": "Model Directions, Not Words: Mechanistic Topic Models Using Sparse Autoencoders",
+    "authors": [
+      "Carolina Zheng",
+      "Nicolas Beltran-Velez",
+      "Sweta Karlekar",
+      "Claudia Shi",
+      "Achille Nazaret",
+      "Asif Mallik",
+      "Amir Feder",
+      "David M. Blei"
+    ],
+    "year": "2025",
+    "primary_class": "cs.CL"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "journal",
+      "venue_short": "Transactions of the Association for Computational Linguistics",
+      "archival": true,
+      "preferred": true,
+      "dblp": "journals/tacl/ZhengBKSNMFB26",
+      "source": "dblp, venue name from crossref",
+      "bibtex": {
+        "type": "article",
+        "author": [
+          "Carolina Zheng",
+          "Nicolas Beltran-Velez",
+          "Sweta Karlekar",
+          "Claudia Shi",
+          "Achille Nazaret",
+          "Asif Mallik",
+          "Amir Feder",
+          "David M. Blei"
+        ],
+        "title": "Model Directions, Not Words: Mechanistic Topic Models Using Sparse Autoencoders",
+        "journal": "Transactions of the Association for Computational Linguistics",
+        "volume": "14",
+        "pages": "2187--2212",
+        "year": "2026",
+        "doi": "10.1162/TACL.A.797",
+        "url": "https://doi.org/10.1162/TACL.A.797",
+        "publisher": "MIT Press"
+      }
+    }
+  ]
+}
