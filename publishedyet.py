@@ -655,10 +655,16 @@ async def venue_bibtex(pub, get_text):
             own['bibtex']['url'] = url
             pub.update(source='pmlr', bibtex=own['bibtex'])
     elif (pub.get('dblp') or '').startswith('conf/iclr/') and bib.get('booktitle'):
-        # 'The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, ...'
+        # DBLP: 'The Twelfth International Conference on Learning Representations, ICLR 2024, Vienna, ...';
+        # OpenReview names the edition from 2023 on and writes the plain name before
+        # ('9th International Conference on Learning Representations, ICLR 2021, ...' becomes
+        # 'International Conference on Learning Representations')
+        booktitle = bib['booktitle'].split(', ICLR')[0]
+        if re.match(r'\d{4}$', str(bib.get('year') or '')) and int(bib['year']) < 2023:
+            booktitle = 'International Conference on Learning Representations'
         pub['bibtex'] = dict((name, value) for name, value in [
             ('type', 'inproceedings'), ('author', bib.get('author')), ('title', bib.get('title')),
-            ('booktitle', bib['booktitle'].split(', ICLR')[0]), ('year', bib.get('year')), ('url', bib.get('url'))] if value)
+            ('booktitle', booktitle), ('year', bib.get('year')), ('url', bib.get('url'))] if value)
         pub['source'] = 'dblp, written as on OpenReview'
     elif (pub.get('dblp') or '').startswith('journals/tmlr/'):
         # as OpenReview writes TMLR papers; its note (e.g. 'Survey Certification') is not known to DBLP

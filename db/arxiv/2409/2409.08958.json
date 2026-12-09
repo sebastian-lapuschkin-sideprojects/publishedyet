@@ -1,17 +1,19 @@
 {
   "preprint": {
     "id": "arxiv:2409.08958",
-    "title": "PINNfluence: Influence Functions for Physics-Informed Neural Networks",
+    "title": "PINNfluence: Interpreting PINNs through Influence Functions",
     "authors": [
-      "Jonas R. Naujoks",
       "Aleksander Krasowski",
+      "Jonas R. Naujoks",
       "Moritz Weckbecker",
+      "Galip Ü. Yolcu",
       "Thomas Wiegand",
       "Sebastian Lapuschkin",
       "Wojciech Samek",
       "René P. Klausen"
     ],
-    "year": "2024"
+    "year": "2024",
+    "primary_class": "cs.LG"
   },
   "publications": [
     {

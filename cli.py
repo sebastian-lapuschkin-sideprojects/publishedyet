@@ -217,12 +217,29 @@ async def from_issue(args):
     problems = py.check_record(record)
     if problems:
         sys.exit('The entry has problems:\n- ' + '\n- '.join(problems))
+    record['preprint'], note = arxiv_preprint(record['preprint'])
     path = os.path.join(args.db, py.db_path(record['preprint']['id']))
     existed = os.path.exists(path)
     save(record, args.db)
     with open(os.environ.get('PR_BODY', 'pr_body.md'), 'w', encoding='utf-8') as f:
-        f.write(summary(record, os.path.relpath(path), existed))
+        f.write(summary(record, os.path.relpath(path), existed) + note)
     print(os.path.relpath(path))
+
+
+def arxiv_preprint(pre):
+    """
+    The preprint as arXiv describes it. A proposal made from somebody's BibTeX file carries what
+    that file said (lower-case titles, 'Last, First' names, no category); if arXiv does not
+    answer, the submitted data stay, and the returned note says so for the pull request.
+    """
+    if not pre['id'].startswith('arxiv:'):
+        return pre, ''
+    try:
+        meta = arxiv_metadata(pre['id'])
+    except (Exception, SystemExit) as error:
+        print('warning: no arXiv data for {} ({})'.format(pre['id'], error), file=sys.stderr)
+        return pre, '\n**Note:** arXiv did not answer, so the preprint data are as submitted; please check them.\n'
+    return dict(pre, **dict((key, value) for key, value in meta.items() if value)), ''
 
 
 def readable(names):

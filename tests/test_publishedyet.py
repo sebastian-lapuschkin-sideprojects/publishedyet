@@ -256,6 +256,13 @@ class VenueBibtex(unittest.TestCase):
         asyncio.run(py.venue_bibtex(pub, None))
         self.assertEqual(pub['bibtex']['booktitle'], 'The Twelfth International Conference on Learning Representations')
         self.assertNotIn('publisher', pub['bibtex'])
+        # before 2023 OpenReview writes the plain name, without the edition
+        pub = {'dblp': 'conf/iclr/HendrycksBBZMSS21', 'bibtex': {
+            'type': 'inproceedings', 'author': ['Dan Hendrycks'], 'title': 'Measuring Massive Multitask Language Understanding',
+            'year': '2021', 'booktitle': '9th International Conference on Learning Representations, ICLR 2021, Virtual Event, Austria, May 3-7, 2021',
+            'url': 'https://openreview.net/forum?id=d7KBjmI3GmQ'}}
+        asyncio.run(py.venue_bibtex(pub, None))
+        self.assertEqual(pub['bibtex']['booktitle'], 'International Conference on Learning Representations')
 
 
     def test_tmlr_as_on_openreview(self):
@@ -342,6 +349,26 @@ class Database(unittest.TestCase):
     def test_check_finds_problems(self):
         bad = {'preprint': {'id': 'arxiv:nonsense'}, 'publications': [{'bibtex': {'type': 'article'}}], 'unconfirmed': True}
         self.assertGreater(len(py.check_record(bad)), 5)
+
+
+class Proposals(unittest.TestCase):
+
+    def test_preprint_data_from_arxiv(self):
+        # proposals keep the publications as submitted, but take the preprint's data from arXiv
+        import io, contextlib
+        from unittest import mock
+        import cli
+        submitted = {'id': 'arxiv:2009.03300', 'title': 'Measuring massive multitask language understanding',
+                     'authors': ['Hendrycks, Dan', 'Burns, Collin'], 'year': '2020'}
+        arxiv = {'id': 'arxiv:2009.03300', 'title': 'Measuring Massive Multitask Language Understanding',
+                 'authors': ['Dan Hendrycks', 'Collin Burns'], 'year': '2020', 'primary_class': 'cs.CY'}
+        with mock.patch.object(cli, 'arxiv_metadata', return_value=arxiv):
+            self.assertEqual(cli.arxiv_preprint(dict(submitted)), (arxiv, ''))
+        with mock.patch.object(cli, 'arxiv_metadata', side_effect=OSError('HTTP Error 429')), \
+                contextlib.redirect_stderr(io.StringIO()):
+            pre, note = cli.arxiv_preprint(dict(submitted))
+        self.assertEqual(pre, submitted)
+        self.assertIn('as submitted', note)
 
 
 if __name__ == '__main__':
