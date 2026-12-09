@@ -1,0 +1,44 @@
+{
+  "preprint": {
+    "id": "arxiv:2410.13928",
+    "title": "Automatically Interpreting Millions of Features in Large Language Models",
+    "authors": [
+      "Paulo, Gonçalo",
+      "Mallen, Alex",
+      "Juang, Caden",
+      "Belrose, Nora"
+    ],
+    "year": "2024",
+    "primary_class": "cs.LG"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "conference",
+      "venue_short": "ICML",
+      "archival": true,
+      "preferred": true,
+      "dblp": "conf/icml/PauloMJB25",
+      "source": "pmlr",
+      "bibtex": {
+        "type": "inproceedings",
+        "title": "Automatically Interpreting Millions of Features in Large Language Models",
+        "author": [
+          "Paulo, Gon\\c{c}alo Santos",
+          "Mallen, Alex Troy",
+          "Juang, Caden",
+          "Belrose, Nora"
+        ],
+        "booktitle": "Proceedings of the 42nd International Conference on Machine Learning",
+        "pages": "48393--48421",
+        "year": "2025",
+        "editor": "Singh, Aarti and Fazel, Maryam and Hsu, Daniel and Lacoste-Julien, Simon and Berkenkamp, Felix and Maharaj, Tegan and Wagstaff, Kiri and Zhu, Jerry",
+        "volume": "267",
+        "series": "Proceedings of Machine Learning Research",
+        "month": "13--19 Jul",
+        "publisher": "PMLR",
+        "url": "https://proceedings.mlr.press/v267/paulo25a.html"
+      }
+    }
+  ]
+}
