@@ -1,0 +1,43 @@
+{
+  "preprint": {
+    "id": "arxiv:2412.06639",
+    "title": "Beyond Scalars: Concept-Based Alignment Analysis in Vision Transformers",
+    "authors": [
+      "Johanna Vielhaben",
+      "Dilyara Bareeva",
+      "Jim Berend",
+      "Wojciech Samek",
+      "Nils Strodthoff"
+    ],
+    "year": "2024",
+    "primary_class": "cs.CV"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "conference",
+      "venue_short": "NeurIPS",
+      "archival": true,
+      "preferred": true,
+      "dblp": "conf/nips/VielhabenBBSS25",
+      "source": "dblp, venue name from crossref",
+      "bibtex": {
+        "type": "inproceedings",
+        "author": [
+          "Johanna Vielhaben",
+          "Dilyara Bareeva",
+          "Jim Berend",
+          "Wojciech Samek",
+          "Nils Strodthoff"
+        ],
+        "title": "Beyond Scalars: Concept-Based Alignment Analysis in Vision Transformers",
+        "booktitle": "Advances in Neural Information Processing Systems 38",
+        "year": "2025",
+        "url": "https://doi.org/10.52202/085713-2399",
+        "doi": "10.52202/085713-2399",
+        "pages": "79469--79504",
+        "publisher": "Neural Information Processing Systems Foundation, Inc. (NeurIPS)"
+      }
+    }
+  ]
+}
