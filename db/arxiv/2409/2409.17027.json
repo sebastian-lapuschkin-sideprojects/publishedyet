@@ -1,0 +1,45 @@
+{
+  "preprint": {
+    "id": "arxiv:2409.17027",
+    "title": "Counterfactual token generation in large language models",
+    "authors": [
+      "Chatzi, Ivi",
+      "Benz, Nina Corvelo",
+      "Straitouri, Eleni",
+      "Tsirtsis, Stratis",
+      "Gomez-Rodriguez, Manuel"
+    ],
+    "year": "2024"
+  },
+  "publications": [
+    {
+      "relation": "same",
+      "venue_type": "conference",
+      "venue_short": "CLeaR",
+      "archival": true,
+      "preferred": true,
+      "dblp": "conf/clear2/ChatziBSTG25",
+      "source": "pmlr",
+      "bibtex": {
+        "type": "inproceedings",
+        "title": "Counterfactual Token Generation in Large Language Models",
+        "author": [
+          "Chatzi, Ivi",
+          "Corvelo Benz, Nina L.",
+          "Straitouri, Eleni",
+          "Tsirtsis, Stratis",
+          "Gomez-Rodriguez, Manuel"
+        ],
+        "booktitle": "Proceedings of the Fourth Conference on Causal Learning and Reasoning",
+        "pages": "1291--1315",
+        "year": "2025",
+        "editor": "Huang, Biwei and Drton, Mathias",
+        "volume": "275",
+        "series": "Proceedings of Machine Learning Research",
+        "month": "07--09 May",
+        "publisher": "PMLR",
+        "url": "https://proceedings.mlr.press/v275/chatzi25a.html"
+      }
+    }
+  ]
+}
