@@ -36,16 +36,22 @@ jobs:
           NUMBER: ${{ github.event.issue.number }}
           TITLE: ${{ github.event.issue.title }}
           PR_BODY: ${{ runner.temp }}/pr_body.md
+          LOGIN: ${{ github.event.issue.user.login }}
+          USER_ID: ${{ github.event.issue.user.id }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # The proposer is the commit's author, the bot only its committer. GitHub links the
+          # noreply address to the proposer's account, so the commit counts as theirs.
+          NAME=$(gh api "users/$LOGIN" --jq '.name // empty' | tr -d '<>' || true)
+          AUTHOR="${NAME:-$LOGIN} <$USER_ID+$LOGIN@users.noreply.github.com>"
           git switch -c "db/issue-$NUMBER"
           git add db demo
           if ! git diff --cached --quiet -- demo; then
             printf '\nAlso refreshes `demo/refs_fixed.bib`, which uses this entry.\n' >> "$PR_BODY"
           fi
-          printf '\nProposed in #%s. Closes #%s.\n' "$NUMBER" "$NUMBER" >> "$PR_BODY"
-          git commit -m "$TITLE (#$NUMBER)"
+          printf '\nProposed by @%s in #%s. Closes #%s.\n' "$LOGIN" "$NUMBER" "$NUMBER" >> "$PR_BODY"
+          git commit --author="$AUTHOR" -m "$TITLE (#$NUMBER)"
           git push --force origin "db/issue-$NUMBER"
           # a new pull request, or (issue edited) the existing one with new title and text
           gh pr create --title "$TITLE" --body-file "$PR_BODY" || gh pr edit "db/issue-$NUMBER" --title "$TITLE" --body-file "$PR_BODY"
